@@ -1,0 +1,36 @@
+name: Import from Zenodo
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          mkdir -p notebooks scripts
+          cat > /tmp/sums <<'EOF'
+          c0ce7301b3f4f75dc94c3b717e8b9772  notebooks/CICIDS2018_FTTransformer.ipynb
+          c94e34745a6843ed0db8a35d1923b66c  scripts/cicids2017_replication.py
+          70bd6916c5a5284383f4d3954f215a89  scripts/cross_dataset.py
+          1ad88010d56516d2053aaa40503a80aa  scripts/revision_analyses.py
+          820dffd39f48ffe97d974c93374612e1  scripts/seed_repeats.py
+          a495bff980268f7da45c0555c8176ba6  scripts/srcport_check.py
+          c275f5089fe2a7cc2d6e30904a99715e  environment.json
+          4891cd86d962ffae029b428fd7848e2d  requirements.txt
+          EOF
+          while read -r _ p; do
+            curl -fsSL --retry 5 -o "$p" "https://zenodo.org/records/24555455/files/$(basename "$p")?download=1"
+          done < /tmp/sums
+          md5sum -c /tmp/sums
+          curl -fsSL --retry 5 -o LICENSE https://creativecommons.org/licenses/by/4.0/legalcode.txt
+          head -3 LICENSE
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notebooks scripts environment.json requirements.txt LICENSE
+          git diff --cached --quiet || git commit -m "Import code from Zenodo v5 (10.5281/zenodo.24555455)"
+          git push
