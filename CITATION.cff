@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Explainable Transformer-Based Intrusion Detection with Hybrid Data Balancing: A Leakage-Controlled Two-Dataset Evaluation"
+version: v5
+date-released: "2026-11-26"
+doi: 10.5281/zenodo.24555455
+license: CC-BY-4.0
+repository-code: "https://github.com/NightShade-dev/ft-transformer-nids"
+authors:
+  - family-names: Abdelfattah
+    given-names: Ahmed Elsayed
+    orcid: "https://orcid.org/0009-0009-0313-1210"
+    affiliation: "Arab Academy for Science, Technology and Maritime Transport"
+  - family-names: Seifeldin
+    given-names: Mohamed
+    affiliation: "Arab Academy for Science, Technology and Maritime Transport"
+  - family-names: Fouad
+    given-names: Mohamed Mostafa
+    affiliation: "Arab Academy for Science, Technology and Maritime Transport"
